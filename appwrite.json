@@ -1,0 +1,32 @@
+{
+  "projectId": "6b13be00001c5b1d1524",
+  "projectName": "ZARRAR'S DATABASE",
+  "functions": [
+    {
+      "$id": "crm-admin",
+      "name": "CRM Admin",
+      "runtime": "node-22",
+      "execute": [
+        "label:owner",
+        "label:admin",
+        "label:sales",
+        "label:outreach"
+      ],
+      "events": [],
+      "schedule": "",
+      "timeout": 30,
+      "enabled": true,
+      "logging": true,
+      "entrypoint": "src/main.js",
+      "commands": "npm install",
+      "scopes": [
+        "users.read",
+        "users.write",
+        "rows.read",
+        "rows.write"
+      ],
+      "path": "appwrite/functions/crm-admin",
+      "description": "Privileged writes for the ZARRAR CRM: employees and roles, project assignment, and paid-closing submissions/corrections with audit trail. Caller role is checked server-side per action."
+    }
+  ]
+}

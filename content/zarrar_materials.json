@@ -1,0 +1,221 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-12-10",
+  "brand": {
+    "name": "ZARRAR",
+    "website": "https://zarrar.co/",
+    "notes": "Editable source of truth for website and lead-generation sales materials. Preserve placeholders until personalized for a prospect."
+  },
+  "website_materials": {
+    "pitches": [
+      {
+        "id": "website_ceos_founders",
+        "name": "CEOs and Founders",
+        "audience": "CEOs and founders who have a company website or another online presence.",
+        "subject": "A Personal Portfolio Website for [First name]",
+        "alternate_subject": "Your story, vision and work in one place",
+        "email": "Hi [First name],\n\nWhen I searched for you, [Company] came up first. [One very small line, e.g. I like how it presents what the company does.] But there's no single place that shows you: your story, your vision and what you stand for.\n\nAlmost every big personality has a personal branding website or portfolio, and for good reason. It brings you more opportunities, builds credibility, and shapes the image people form of you when they search your name.\n\nI'm [Name] from ZARRAR. We build award-winning, premium personal websites for CEOs and founders. Not template sites, but next-level designs that bring your story, achievements, press and speaking together in one place.\n\nI'd be happy to show you some of the projects we've built for our clients, so you can judge the quality yourself.\n\nWant me to send those over, along with a short preview of what yours could look like?\n\nBest regards,\n[Name]"
+      },
+      {
+        "id": "website_professionals_no_personal_site",
+        "name": "Professionals Without a Personal Website",
+        "audience": "Professionals with no personal website, including people whose company website does not represent them.",
+        "subject": "Personal Branding x [First name]",
+        "alternate_subject": "One link for your work, [First name]",
+        "email": "Hi [First name],\n\n[One very small line, e.g. I came across your work on X, and I liked Y.] Quick question: if someone wanted to know your work in 30 seconds, where would you send them?\n\nFor most people it's a LinkedIn profile or a few scattered links. A personal website or portfolio puts everything in one place: your work, your skills and your story. It brings you more opportunities, builds credibility, and gives people a strong first impression of you before you even speak.\n\nI'm [Name] from ZARRAR. We build award-winning, premium personal websites and portfolios. Not template sites, but next-level designs made around you and your work.\n\nI'd be happy to show you some of the projects we've built for our clients, so you can judge the quality yourself.\n\nWant me to send those over, along with a short preview of what yours could look like?\n\nBest regards,\n[Name]\nZARRAR"
+      },
+      {
+        "id": "website_redesign",
+        "name": "Website Redesign",
+        "audience": "People who already have a website that does not match their personal brand.",
+        "subject": "Your Website and Your Personal Brand",
+        "alternate_subject": "A website that looks like you",
+        "email": "Hi [First name],\n\nI had a look at your website, and [one very small genuine line, e.g. I like how clearly it presents your services]. I think there's an opportunity to make it reflect you and your work even better, since the design and the story don't yet fully match the person behind the work.\n\nI'm [Name] from ZARRAR. We build award-winning, premium websites. Not template sites, but next-level designs made around you and your work.\n\nI'd be happy to show you some of the projects we've built for our clients, so you can judge the quality yourself.\n\nWant me to send those over, along with a short preview of what a redesign could look like for you?\n\nBest regards,\n[Name]\nZARRAR"
+      },
+      {
+        "id": "website_and_lead_generation_package",
+        "name": "Website and Lead Generation Package",
+        "audience": "People whose work you can reference specifically, and who would also benefit from new leads, such as founders, consultants and professionals who sell their services.",
+        "before_sending": "Fill in the first paragraph with one specific detail from their work. This is what makes the email feel personal.",
+        "subject": "Personal Website and Lead Generation for [First name]",
+        "alternate_subject": "Your work deserves a proper home, [First name]",
+        "email": "Hi [First name],\n\nI came across your work on [LinkedIn / talk / post / project], especially [one specific thing you liked]. [One small line about it.]\n\nWork like that deserves a proper home online. I'm [Name] from ZARRAR. We build award-winning, premium personal websites and portfolios. Not template sites, but next-level designs that bring your story, work and achievements together in one place, and build your credibility when people look you up.\n\nBut a website alone just sits there. That's why it comes as a package: we also run lead generation and cold email outreach for you. We find and verify the right decision-makers, email them from dedicated inboxes, and handle the follow-ups, so people actually reach your website and you only step in when someone is interested.\n\nI'd be happy to show you some of our projects and a campaign we've run for a client.\n\nWant me to send those over?\n\nBest regards,\n[Name]\n\nZARRAR"
+      }
+    ],
+    "followup_sequence": {
+      "applies_to": "All four website pitches",
+      "send_as": "Reply in the same email thread, keeping the original pitch visible.",
+      "schedule": [
+        {
+          "step": 1,
+          "day": 3,
+          "name": "Followup 1",
+          "email": "Hi {First name},\n\nFollowing up on my earlier email. When people look you up, a website built around you is the one place that shows them your story and work the way you want it told. That is what we build at ZARRAR.\n\nI can send a few of our recent projects, along with a short preview of what yours could look like. Would that be useful?\n\nBest regards,\n{Name}"
+        },
+        {
+          "step": 2,
+          "day": 7,
+          "name": "Followup 2",
+          "email": "Hi {First name},\n\nA last followup from my side. People often form their first impression of you before you say a word, whether they find you through search, LinkedIn or an introduction. A premium, custom website lets you shape that impression, and it's easiest to judge when you can see one.\n\nIf you'd like to see them, just let me know and I'll send over a few of our recent projects, along with a short preview of what your website could look like. No obligation at all.\n\nBest regards,\n{Name}\nZARRAR"
+        }
+      ],
+      "rules": [
+        "Stop as soon as the person replies.",
+        "If there is no reply after Followup 3, close the lead."
+      ],
+      "note": "The uploaded website pitch material specifies Day 3, Day 7 and Day 14, but only provides the copy for Followup 1 and Followup 2. Add the approved Day 14 copy here when supplied."
+    },
+    "reply_templates": [
+      {
+        "id": "wants_to_see_work",
+        "trigger": "They want to see your work",
+        "email": "Hi {Prospect Name},\n\nThank you for getting back to me! I appreciate the opportunity.\n\nI've attached a few images and short videos of projects our team has created for founders and executives, so you can get an idea of our design approach and the kind of experiences we build.\n\nWhat I have in mind for you is a dedicated personal website under your own domain, a central place where people can explore your journey, vision, achievements and story when they search your name.\n\nThe website could bring together:\n\n- Personal Story & Vision: your background, journey, philosophy and what you stand for\n- Achievements & Recognition: {specific highlight, e.g. Unified Magazine's \"Top Visionary Leaders of 2026\"} and other milestones\n- Leadership & Experience: your ventures, expertise and professional contributions\n- Media & Press: publications, interviews, features and recognitions\n- Contact & Opportunities: a dedicated space for partnerships, speaking and enquiries\n\nHere's how we work:\n\n1. Story & positioning: We bring together your story, vision, achievements, press and {specific highlight, e.g. Unified Magazine recognition} so visitors immediately understand who you are and what you stand for.\n\n2. Custom design: Every site is designed from scratch around your personal brand. No templates.\n\n3. Build & launch: We optimize the website for mobile and speed, and we'll handle the SEO so it's set up to be found when people search your name. If you offer speaking engagements or any other personal paid service, people can book it directly through your website too.\n\nYou review each stage, and we make revisions until you're happy with it.\n\nThat said, I wouldn't want you to judge the possibilities based only on images or videos. If you're interested in exploring this, our team would be happy to create an initial landing page concept for you, completely free of charge, with no upfront payment or commitment.\n\nAll I'd need is a few of your personal or professional pictures. We'll build a concept around your profile so you can see how your website could look and feel before deciding anything.\n\nLooking forward to hearing your thoughts!\n\nBest regards,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      },
+      {
+        "id": "has_company_website",
+        "trigger": "They have a company website",
+        "email": "Hi {Prospect Name},\n\nThat's great, and a company website is definitely important.\n\nA personal website serves a different purpose. A company website presents {Company Name}: its products, services and team. A personal website presents you: your story, vision, leadership, achievements, press and speaking, in one place that you fully control.\n\nWhen people search your name, whether investors, partners, media or event organizers, they're looking for the person behind the company. Right now, they'd most likely land on {company website or other results}, which doesn't tell your own story. A personal website fills that gap, and it can link to your company site, so the two support each other.\n\nIt also gives you a space for things a company website usually can't cover: {specific highlight, e.g. Unified Magazine recognition}, your speaking and media, your personal brand, and a way for people to book or contact you directly.\n\nIf you'd like to see how it would work alongside your company site, our team can create an initial landing page concept for you, completely free of charge, with no commitment. I'd just need a few of your personal or professional pictures.\n\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      },
+      {
+        "id": "already_has_personal_website",
+        "trigger": "They already have a personal website",
+        "email": "Hi {Prospect Name},\n\nThat's great, and thanks for letting me know. I took a look at {their website}, and {genuine positive, e.g. I like how you've presented your story / the clean layout}.\n\nWhere we can add value is in taking it to the next level. We build award-winning, premium websites with custom design, animation and 3D elements. These aren't normal or template sites. I've attached a few of our projects so you can see the quality and the kind of experience we create.\n\nA personal website works best when it does more than list information. It should leave a strong first impression and bring everything together in one place: your story, achievements, press ({specific highlight, e.g. Unified Magazine recognition}), speaking, and a way for people to contact or book you directly.\n\n{One or two specific observations, e.g. The design could feel more premium and personal / It could be faster and better optimized for mobile / Your press and achievements could be showcased more prominently.}\n\nWe could either redesign it from scratch around your personal brand, or refresh and upgrade what you have, along with SEO so it's set up to be found when people search your name.\n\nIf you're open to it, our team can create an initial landing page concept for you, completely free of charge, with no commitment. You'd see a before-and-after comparison and decide if it's worth it. I'd just need a few of your personal or professional pictures.\n\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      },
+      {
+        "id": "not_now",
+        "trigger": "They say not now",
+        "email": "Hi {Prospect Name},\n\nCompletely understand, and thanks for letting me know.\n\nWhenever the timing feels right, we'd be happy to help. In the meantime, if you'd like to see what it could look like, our team can create an initial landing page concept for you, completely free of charge, with no commitment. You can keep it and decide whenever you're ready.\n\nWould it be okay if I check back with you in {1-2 months}? If you'd prefer I didn't, just let me know.\n\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      },
+      {
+        "id": "not_interested",
+        "trigger": "They are not interested",
+        "email": "Hi {Prospect Name},\n\nCompletely understand, and thank you for letting me know. I appreciate you taking the time to reply.\n\nJust one quick note: a personal website gives you one place that you control, where investors, partners, media and event organizers can see your story, achievements and credibility whenever they search your name.\n\nI've attached a few of our projects. If you ever get a moment, feel free to have a look, no pressure at all.\n\nIf things change in the future, you're welcome to reach out anytime. Wishing you all the best with {their work/company}.\n\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      }
+    ]
+  },
+  "lead_generation_materials": {
+    "pitches": [
+      {
+        "id": "leadgen_keynote_speakers",
+        "name": "Keynote Speakers",
+        "subject_line_options": [
+          "your speaking pipeline, [First Name]",
+          "more bookings for your [Topic] talks",
+          "HR heads booking speakers on [theme]"
+        ],
+        "email": "Hi [First Name],\n\nI came across your talk \"[Talk Title]\" and your work on [Topic]. [One small line about it.]\n\nI'm [Name] from ZARRAR. We run lead generation and personalized email outreach for speakers, coaches and consultants. For your work, we'd reach HR and L&D heads at companies that book speakers on [theme], and handle the research, outreach and follow-ups, so you only step in when someone is interested.\n\nFun fact: you're reading the same outreach pipeline we use to land our own clients. I can also show you a campaign we ran for one of our clients.\n\nWant me to send the details? It would be an investment in your business, so have a look, then decide if it's a fit."
+      },
+      {
+        "id": "leadgen_lawyers",
+        "name": "Lawyers",
+        "subject_line_options": [
+          "[Firm Name] referral pipeline",
+          "more [practice area] clients for [Firm Name]",
+          "business owners who need [practice area] counsel"
+        ],
+        "email": "Hi [First Name],\n\nI came across [Firm Name] and your work in [practice area]. [One genuine line about it, for example a case result, article or focus area.]\n\nI'm [Name] from ZARRAR. We run lead generation and personalized email outreach for professionals, including law firms. For [Firm Name], we'd reach [ideal client type, for example owners and executives of mid-sized companies] who need [practice area] counsel, and handle the research, outreach and follow-ups, so you only step in when someone is interested.\n\nFun fact: you're reading the same outreach pipeline we use to land our own clients. I can also show you a campaign we ran for one of our clients.\n\nWant me to send the details? It would be an investment in your business, so have a look, then decide if it's a fit."
+      },
+      {
+        "id": "leadgen_consultants",
+        "name": "Consultants",
+        "subject_line_options": [
+          "your consulting pipeline, [First Name]",
+          "more clients for [Their Niche] consulting",
+          "[titles] facing [problem]"
+        ],
+        "email": "Hi [First Name],\n\nI came across your work helping [ideal clients] with [problem they solve], and your [article / case study / talk] on [topic]. [One genuine line about it.]\n\nI'm [Name] from ZARRAR. We run lead generation and personalized email outreach for consultants, coaches and speakers. For your practice, we'd reach [titles] at [company size / industry] companies facing [problem], and handle the research, outreach and follow-ups, so you only step in when someone is interested.\n\nFun fact: you're reading the same outreach pipeline we use to land our own clients. I can also show you a campaign we ran for one of our clients.\n\nWant me to send the details? It would be an investment in your business, so have a look, then decide if it's a fit."
+      },
+      {
+        "id": "leadgen_short_version",
+        "name": "Short Version",
+        "usage": "When you have less to personalize with.",
+        "subject_line_options": [
+          "pipeline question, [First Name]",
+          "more clients from your [Topic] work",
+          "[audience] interested in [what they offer]"
+        ],
+        "email": "Hi [First Name],\n\nI came across [specific feature or work] and your focus on [topic]. [One genuine line about it.]\n\nI'm [Name] from ZARRAR. We run lead generation and personalized email outreach for [speakers / law firms / consultants]. For your work, we'd reach [two or three audiences] interested in [what they offer], and handle the research, outreach and follow-ups, so you only step in when someone is interested.\n\nFun fact: you're reading the same outreach pipeline we use to land our own clients. I can also show you a campaign we ran for one of our clients.\n\nWant me to send the details? It would be an investment in your business, so have a look, then decide if it's a fit."
+      }
+    ],
+    "lawyer_targeting_note": "Firms serving businesses (corporate, employment, IP, commercial litigation) respond best. Do not promise outcomes or mention bar rules unless your process really supports it.",
+    "followup_sequence": {
+      "send_as": "Send each follow-up in the same thread (same subject, with Re:).",
+      "schedule": [
+        {
+          "step": 1,
+          "day": 3,
+          "name": "Follow-up 1",
+          "email": "Hi {First name},\n\nFollowing up on my earlier email. Most {speakers / law firms / consultants} we speak with don't lack expertise, they lack a steady flow of conversations with the right people. That is what we build at ZARRAR: a pipeline that reaches {audience} for you, so you only step in when someone is interested.\n\nI can send over the details, along with a sample campaign we've run for a client. Would that be useful?\n\nBest regards,\n{Name}"
+        },
+        {
+          "step": 2,
+          "day": 7,
+          "name": "Follow-up 2",
+          "email": "Hi {First name},\n\nA last followup from my side. Outreach works best when it runs consistently and at scale, not as a few emails here and there. We handle the research, verified contacts, outreach and follow-ups, so you can focus on your work.\n\nIf you'd like to see how it would work for you, just let me know and I'll send over the details and a sample campaign. No obligation at all.\n\nBest regards,\n{Name}"
+        }
+      ],
+      "rules": [
+        "Send one pitch and three follow-ups.",
+        "Send on Day 3, Day 7 and Day 12 from the first email, on weekdays, between 8 and 11 AM in the prospect's time zone.",
+        "Stop as soon as the person replies, whatever the answer.",
+        "If there is still no reply after Follow-up 3, close the thread and do not email again."
+      ],
+      "note": "The uploaded lead-generation material specifies three follow-ups (Day 3, Day 7 and Day 12), but only includes written copy for Follow-up 1 and Follow-up 2. Add approved Day 12 copy when supplied."
+    },
+    "objection_and_reply_templates": [
+      {
+        "id": "pricing",
+        "trigger": "What does it cost?",
+        "email": "Hi {Prospect Name},\n\nGood question. Our campaign is a flat $699 per month, and everything needed to run it is included:\n\n- Volume: 500+ new prospects researched and emailed every month, with follow-ups and bounce handling on top\n- Targeting: a database built around your expertise and the markets you want to focus on\n- Infrastructure: 5 outreach inboxes, properly set up and warmed up before sending\n- Tools: email verification and inbox warmup tools are all included in the price\n- Management: reply handling, so you only step in when someone is genuinely interested, plus full visibility and a monthly report\n\nThere are no hidden or extra charges for tools, verification or warmup. The $699 covers everything above.\n\nIf you'd like to go beyond this volume or add more markets, I can put together a custom quote for that.\n\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      },
+      {
+        "id": "already_have_agency",
+        "trigger": "We already do this / We have an agency",
+        "email": "Hi {Prospect Name},\n\nThat's great to hear, and it's good that you already have someone supporting your growth.\n\nWhat we do is a bit different from traditional marketing. Marketing builds awareness and brings people to you over time, while outbound outreach goes directly to the decision makers. For your work in {their expertise}, that means reaching {decision makers, e.g. conference organizers, hospital executives, corporate buyers} personally, instead of waiting for them to find you.\n\nThe two work well together. Your current marketing builds visibility, and our outreach starts direct conversations with the people who can actually hire or book you. It doesn't replace what you're doing now, and it doesn't need any time from your current team, since we handle the research, outreach and replies.\n\nIf you're open to it, I can share how this would work alongside your current setup: {process page link}\n\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      },
+      {
+        "id": "leadgen_not_interested",
+        "trigger": "Not interested",
+        "email": "Hi [First name],\n\nI totally understand. Timing or priorities can make this a no for now, and that’s completely fine.\n\nBefore I close this out, one quick note so you have the full picture. What we do is simple: we find the right prospects for your work, reach out to them by email, and handle the whole campaign, from research to follow-ups, so you only step in when someone is interested. Bigger marketing firms run this exact playbook for their clients, and it’s the same system we use to win our own clients. For many speakers, coaches and consultants, it ends up being one of the highest-return things they can do for their business.\n\nI won’t message you again about this. But if you’d like to think it over, just reply anytime and I’ll send the details.\n\nWishing you all the best with [talk / book / work]."
+      },
+      {
+        "id": "not_right_now",
+        "trigger": "Not right now / Try me later",
+        "email": "Of course. When would be a better time: [next quarter / after your event season / after your current caseload]? I will check in then, and not before."
+      },
+      {
+        "id": "send_more_information",
+        "trigger": "Send me more information",
+        "email": "Hi {Prospect Name},\n\nThanks for getting back to me! Here's how it works:\n\n1. Targeting: Based on your work in {their expertise}, we identify {target audience, e.g. conference organizers, hospital executives, corporate buyers} who are actively looking for someone with your experience.\n2. Research & verified contacts: We build a verified prospect database with names, roles, organizations, contact details and why each one is relevant to you. You get visibility into it anytime.\n3. Personalized outreach: No generic mass emails. Every campaign is built around your expertise, and each prospect gets a message tailored to their background and interests.\n4. Follow-ups & replies: We handle follow-ups and first conversations. You only step in when someone is genuinely interested.\n\nThis is the same targeted outreach approach we use at ZARRAR to find our own clients. Outreach works best at scale, not with 10-12 emails a day, so we run your campaign at a volume that generates consistent conversations. We build and manage the complete pipeline for you, from research to replies, so you don't have to set up or manage any of it.\n\nIf you'd like to see our process and work in detail, you can visit this page, where I've added everything: https://zarrar.co/outreach-process\n\nTo shape a plan for you, I have two quick questions:\n- What type of opportunities do you want most? {3-4 options based on their business}\n- Which markets would you like to target?\n\nOnce I have your answers, I'll send a focused plan along with the scope and pricing. Feel free to ask me anything.\n\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      },
+      {
+        "id": "guarantee_leads_or_clients",
+        "trigger": "Do you guarantee leads or clients?",
+        "email": "Hi {Prospect Name},\n\nGreat question. We can't guarantee clients or bookings, and honestly, nobody ethically can, because the final decision always rests with the prospect. What we do commit to is everything within our control:\n\n- Quality data: A targeted prospect database built around your expertise. Every email is verified using multiple tools, and we're confident you'll be satisfied with the quality of the data.\n- Proper inbox setup: Outreach inboxes are properly warmed up before any campaign starts, so your emails reach the inbox and not the spam folder.\n- Personalized outreach at scale: Consistent sending and follow-ups, because outreach works through volume, relevance and consistency.\n- Reply management: We handle replies, so you only step in when someone is genuinely interested.\n- Full transparency: You get visibility into the database and campaign progress throughout, plus a monthly report covering how many emails were sent, how many prospects were reached, replies received and interested leads.\n\nOnce we finalize your target audience, I can share the expected scope and numbers for your campaign.\n\nHappy to answer anything else.\nBest,\n{Sender Name}\nZARRAR | https://zarrar.co/"
+      }
+    ],
+    "spoken_or_dm_pitch": {
+      "name": "30-second spoken or DM pitch",
+      "text": "Hi [First Name], quick context. We help [speakers / lawyers / consultants] get a steady stream of qualified conversations through targeted cold email. We find the right decision makers, write short personalized emails, follow up and handle the replies, so you only talk to people who are interested. Most [niche] we speak with depend on referrals, which makes the pipeline unpredictable. This adds a second source you can control. Would 15 minutes be worth it to see what it would look like for you?"
+    }
+  },
+  "implementation_notes": {
+    "purpose": "The application should load this JSON as the editable source of truth for sales copy and sales enablement material.",
+    "update_workflow": [
+      "Edit this JSON file to change an existing pitch or add a new pitch/template.",
+      "Keep each item id unique and stable so the application can identify it.",
+      "Keep placeholders such as [First Name], {Prospect Name}, [Topic] and {audience} intact until a message is personalized.",
+      "Do not put API keys, passwords, access tokens or other secrets in this file.",
+      "After replacing the file in the project, the application must reload/rebuild its content to show the changes."
+    ],
+    "important_content_gaps_from_uploaded_material": [
+      "Website follow-up schedule mentions Day 3, Day 7 and Day 14, but only Followup 1 and Followup 2 copy were supplied.",
+      "Lead-generation follow-up schedule mentions Day 3, Day 7 and Day 12, but only Follow-up 1 and Follow-up 2 copy were supplied."
+    ],
+    "future_extension": [
+      "Add approved third follow-up messages when provided.",
+      "Add portfolio URLs, campaign case studies, images or videos as separate content fields when supplied.",
+      "Add other service categories as new objects under website_materials or lead_generation_materials."
+    ]
+  }
+}

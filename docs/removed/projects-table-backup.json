@@ -1,0 +1,20 @@
+{
+  "note": "Copy of the only row in the removed `projects` table (the `tasks` table was empty), saved before the tables are deleted.",
+  "savedAt": "2026-12-11",
+  "rows": [
+    {
+      "$id": "6b1abec400348bd6bafb",
+      "clientId": "6b16387a003aeba0ebef",
+      "clientName": "Candace Oates",
+      "clientServiceId": "6b1638fa00253b7064db",
+      "name": "Candca",
+      "serviceName": "Lead Generation & Cold Email Outreach",
+      "startDate": "2026-12-15T07:00:00.000+00:00",
+      "deadline": "2026-12-24T07:00:00.000+00:00",
+      "status": "on_hold",
+      "priority": "high",
+      "progress": 78,
+      "createdBy": "owner_zarrar"
+    }
+  ]
+}

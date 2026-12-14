@@ -65,3 +65,4 @@ No new npm packages were added. The existing stack (React, Tailwind, lucide-reac
 - Badges stay empty until real closings exist this month.
 - Rank names (14 Dec): 👑 Legend (1st), 🥈 Elite (2nd), 🥉 Pro (3rd) replace "Top performer / Second place / Third place" in tags, Team, chat and the Performance podium.
 - Rank names updated (14 Dec, Spartan theme): 👑 Spartan King (1st), ⚔️ Warlord (2nd), 🛡️ Hoplite (3rd). Defined once in `src/lib/ranks.js`.
+- Scrollbar flicker fix (14 Dec): the orbiting sparks/embers on ranked avatars changed the scrollable overflow of ancestors, so scrollbars flashed in and out. `.rank-av` now uses `overflow: clip` + `overflow-clip-margin` (decorations still paint outside, but no longer affect scroll size). `.page-enter` is opacity-only (a translate also briefly grew the scroll area).

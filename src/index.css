@@ -214,7 +214,7 @@ body {
 
 
 /* ---------- Polish: route/dialog entrance, skeleton loaders, reduced motion ---------- */
-@keyframes page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } } /* opacity only: a translate would briefly grow the scrollable area and flash scrollbars */
 .page-enter { animation: page-enter 0.22s ease-out backwards; } /* no forwards fill: a lingering transform would trap fixed-position descendants */
 @keyframes skeleton-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 .skeleton { border-radius: 0.5rem; background: rgb(var(--sunken)); animation: skeleton-pulse 1.4s ease-in-out infinite; }
@@ -475,6 +475,9 @@ body {
 .rank-sz-lg { --rk-gap:5px; --rk-rise:34px; --rk-dot:5px; }
 .rank-sz-xl { --rk-gap:7px; --rk-w:4px; --rk-rise:48px; --rk-dot:7px; }
 .rank-av:hover { transform: scale(1.08); --rk-spin:1s; }
+/* Decorations paint outside the avatar but must never change the scrollable overflow of ancestors
+   (otherwise scrollbars flash in and out while the orbit/embers move). overflow:clip + a clip margin does that. */
+.rank-av { overflow: clip; overflow-clip-margin: 64px; }
 /* spinning gradient ring (masked so only the ring shows) */
 .rank-av::before { content:""; position:absolute; inset:calc(var(--rk-gap) * -1); border-radius:50%; z-index:-1; pointer-events:none;
   background:conic-gradient(from 0deg, var(--rk-a), var(--rk-b), var(--rk-c), var(--rk-b), var(--rk-a), var(--rk-c), var(--rk-a));

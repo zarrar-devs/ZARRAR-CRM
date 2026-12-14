@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { ChatNotificationsProvider } from './context/ChatNotificationsContext';
+import { RankProvider } from './context/RankContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './components/ui';
 import './index.css';
@@ -14,9 +15,11 @@ createRoot(document.getElementById('root')).render(
       <ToastProvider>
         <AuthProvider>
           <BrowserRouter>
-            <ChatNotificationsProvider>
-              <App />
-            </ChatNotificationsProvider>
+            <RankProvider>
+              <ChatNotificationsProvider>
+                <App />
+              </ChatNotificationsProvider>
+            </RankProvider>
           </BrowserRouter>
         </AuthProvider>
       </ToastProvider>

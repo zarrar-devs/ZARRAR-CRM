@@ -7,15 +7,29 @@
  * Writes go through the server function, which takes the employee identity from the session.
  */
 import { callAdmin, listAll, Query, T } from './api';
-import { ANNOUNCEMENT_DAYS, announcementCutoff, fromRow } from './closings';
+import { ANNOUNCEMENT_DAYS, announcementCutoff, fromRow, monthBounds } from './closings';
 import { cfg, tablesDB } from './appwrite';
 
 const PAGE = 500;
+
+/** Tell the rank badges that closings changed (no-op outside the browser). */
+export const CLOSINGS_CHANGED = 'zarrar:closings-changed';
+async function changed(promise) {
+  const result = await promise;
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CLOSINGS_CHANGED));
+  return result;
+}
 
 export const closingsRepo = {
   /** Every closing, newest payment date first. One compact row each; calculations happen in the browser. */
   async all() {
     return (await listAll(T.closings, [Query.orderDesc('closedAt')], PAGE)).map(fromRow);
+  },
+
+  /** Closings whose payment date falls in one month ('YYYY-MM'): the small read behind the rank badges. */
+  async month(monthKey) {
+    const [from, to] = monthBounds(monthKey);
+    return (await listAll(T.closings, [Query.greaterThanEqual('closedAt', from), Query.lessThan('closedAt', to)], PAGE)).map(fromRow);
   },
 
   /** Newest submissions inside the announcement window. Closings themselves are never deleted. */
@@ -46,8 +60,8 @@ export const closingsRepo = {
     return listAll(T.closingAudit, [Query.equal('closingId', closingId), Query.orderAsc('$createdAt')]);
   },
 
-  submit: (payload) => callAdmin('submitClosing', payload),
-  correct: (id, reason, changes) => callAdmin('correctClosing', { id, reason, changes }),
-  void: (id, reason) => callAdmin('voidClosing', { id, reason }),
-  restore: (id, reason) => callAdmin('restoreClosing', { id, reason }),
+  submit: (payload) => changed(callAdmin('submitClosing', payload)),
+  correct: (id, reason, changes) => changed(callAdmin('correctClosing', { id, reason, changes })),
+  void: (id, reason) => changed(callAdmin('voidClosing', { id, reason })),
+  restore: (id, reason) => changed(callAdmin('restoreClosing', { id, reason })),
 };

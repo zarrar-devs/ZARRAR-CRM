@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { KeyRound, Plus, Wand2 } from 'lucide-react';
-import { Badge, Button, Card, ErrorBox, Field, FormModal, Input, PageHeader, Select, Spinner, StatusBadge, Table, useLoad, useToast } from '../components/ui';
+import { Button, Card, ErrorBox, Field, FormModal, Input, PageHeader, Select, Spinner, StatusBadge, Table, useLoad, useToast } from '../components/ui';
 import { callAdmin } from '../lib/api';
 import { closingsRepo } from '../lib/closingsRepo';
-import { byEmployee, summarize } from '../lib/closings';
+import { byEmployee, currentMonthKey, summarize } from '../lib/closings';
+import { rankEntries } from '../lib/ranks';
+import RankTag from '../components/RankBadge';
 import { Person } from '../components/Avatar';
 import { loadEmployees, useAuth } from '../context/AuthContext';
-import { ROLES } from '../lib/roles';
 import { Amounts } from './Performance';
 import { date } from '../lib/format';
 
@@ -26,20 +27,37 @@ export default function Team() {
   const { data, loading, error, reload } = useLoad(async () => ({ employees: await loadEmployees(), closings: await closingsRepo.all() }));
   const [form, setForm] = useState(null);
   const [reset, setReset] = useState(null);
+  const month = currentMonthKey();
+  // Ranks come from this month's paid closings (same source as Performance). Rows are shown best rank first.
+  const { rows, ranks } = useMemo(() => {
+    if (!data) return { rows: [], ranks: new Map() };
+    const entries = rankEntries(data.closings, month, data.employees);
+    const ranks = new Map(entries.map((e) => [e.employeeId, e]));
+    const rows = [...data.employees].sort((a, b) => {
+      const ra = ranks.get(a.userId)?.rank ?? Infinity; const rb = ranks.get(b.userId)?.rank ?? Infinity;
+      return ra - rb || (a.name || '').localeCompare(b.name || '');
+    });
+    return { rows, ranks };
+  }, [data, month]);
   if (loading) return <Spinner />;
   if (error) return <ErrorBox error={error} />;
 
   return (
     <>
-      <PageHeader title="Team" subtitle="Create accounts and assign roles. Owners and admins have full control. Permissions are enforced by the server and database, not just by hiding buttons."
+      <PageHeader title="Team" subtitle="Ranked by paid closings this month: Spartan King, Warlord and Hoplite. Roles and permissions are managed with Edit and enforced by the server, not just by hiding buttons."
         actions={<Button onClick={() => setForm({ role: 'sales', password: generatePassword() })}><Plus className="h-4 w-4" /> Add employee</Button>} />
       <Card pad={false}>
-        <Table rows={data.employees}
+        <Table rows={rows}
           columns={[
             { key: 'name', label: 'Name', render: (r) => <Person id={r.userId} name={r.name} sub={r.email} size="md" /> },
-            { key: 'role', label: 'Role', render: (r) => <Badge tone={r.role === 'owner' || r.role === 'admin' ? 'accent' : 'muted'}>{ROLES[r.role]?.label || r.role}</Badge> },
+            { key: 'rank', label: 'Rank this month', render: (r) => {
+              const e = ranks.get(r.userId);
+              if (!e) return <span className="text-faint">Unranked</span>;
+              return e.rank <= 3 ? <RankTag rank={e.rank} count={e.count} variant="full" /> : <span className="font-bold tabular-nums text-muted">#{e.rank}</span>;
+            } },
+            { key: 'month', label: 'This month', right: true, render: (r) => ranks.get(r.userId)?.count || 0 },
             { key: 'status', label: 'Status', render: (r) => <StatusBadge value={r.status} /> },
-            { key: 'closings', label: 'Paid closings', right: true, render: (r) => summarize(byEmployee(data.closings, r.userId)).count },
+            { key: 'closings', label: 'All-time closings', right: true, render: (r) => summarize(byEmployee(data.closings, r.userId)).count },
             { key: 'received', label: 'Total received', right: true, render: (r) => <span className="font-semibold text-good"><Amounts amounts={summarize(byEmployee(data.closings, r.userId)).amounts} /></span> },
             { key: 'joined', label: 'Joined', render: (r) => date(r.joinedAt || r.$createdAt) },
             { key: 'act', label: '', right: true, render: (r) => r.userId === user.$id || (r.role === 'owner' && !iAmOwner) ? null : (

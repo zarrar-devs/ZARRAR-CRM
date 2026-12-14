@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, MessageSquare, Pencil, Reply, SmilePlus, Trash2 } from 'lucide-react';
 import Avatar from '../Avatar';
+import RankTag from '../RankBadge';
 import AttachmentPreview from './AttachmentPreview';
 import RichTextEditor from './RichTextEditor';
 import RichTextContent from './RichTextContent';
@@ -116,6 +117,7 @@ export default function MessageList({ messages, profileId, scrollRef, loading, h
                 {!grouped && (
                   <p className="flex items-baseline gap-2 leading-5">
                     <span className={`truncate text-[13px] font-extrabold ${own ? 'text-accent' : 'text-ink'}`}>{own ? `${name} (you)` : name}</span>
+                    <RankTag id={message.sender?.appwrite_user_id || message.sender?.id || message.sender_id} className="self-center"/>
                     <time dateTime={message.created_at} className="shrink-0 text-[11px] text-muted" title={new Date(message.created_at).toLocaleString()}>{clock(message.created_at)}</time>
                     {message.edited_at && !message.deleted_at && <span className="text-[10px] text-muted">(edited)</span>}
                   </p>

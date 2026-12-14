@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronRight, Crown, Trophy } from 'lucide-react';
+import { RANK_META } from '../lib/ranks';
 import { loadEmployees, useAuth } from '../context/AuthContext';
 import { Badge, Card, Empty, ErrorBox, PageHeader, Select, Spinner, Table, useLoad } from '../components/ui';
 import { CurrencyTabs } from '../components/Widgets';
@@ -73,10 +74,10 @@ export default function Performance() {
             {v.podium.map((r) => (
               <button key={r.employeeId} onClick={() => nav(`/performance/${r.employeeId}`)}
                 className={`card group relative flex items-center gap-3 px-4 py-3 text-left transition-shadow hover:shadow-pop ${r.rank === 1 ? 'border-[#F4B942]/70 bg-gradient-to-br from-[#F4B942]/15 via-surface to-surface' : ''}`}>
-                <Avatar id={r.employeeId} size="lg" ring={r.rank === 1} />
+                <Avatar id={r.employeeId} size="lg" ring={r.rank === 1} badge={false} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-muted">
-                    {r.rank === 1 && <Crown className="h-3.5 w-3.5 text-warn" />}<span aria-hidden>{MEDAL[r.rank]}</span> {r.rank === 1 ? (isNow ? 'Leading' : 'Top performer') : r.rank === 2 ? 'Second' : 'Third'}{r.isTop && v.podium.filter((x) => x.isTop).length > 1 ? ' · tied' : ''}
+                    {r.rank === 1 && <Crown className="h-3.5 w-3.5 text-warn" />}<span aria-hidden>{MEDAL[r.rank]}</span> {RANK_META[r.rank]?.title}{r.isTop && v.podium.filter((x) => x.isTop).length > 1 ? ' · tied' : ''}
                   </span>
                   <span className="block truncate text-[15px] font-extrabold">{r.employee.name}{r.employeeId === user.$id ? <span className="ml-1.5 text-xs font-semibold text-muted">(you)</span> : null}</span>
                   <span className="block text-xs text-muted"><b className="text-sm tabular-nums text-ink">{r.count}</b> paid closing{r.count === 1 ? '' : 's'} · <span className="font-bold text-good"><Amounts amounts={r.amounts} empty="" inline /></span></span>
@@ -97,7 +98,7 @@ export default function Performance() {
                 <button onClick={() => nav(`/performance/${r.employeeId}`)}
                   className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-sunken/60 sm:px-4 ${r.isTop ? 'bg-[#F4B942]/10' : ''}`}>
                   <span className="w-7 shrink-0 text-center text-[13px] font-extrabold tabular-nums text-muted">{r.count > 0 ? MEDAL[r.rank] || `#${r.rank}` : '–'}</span>
-                  <Avatar id={r.employeeId} size="sm" ring={r.isTop} />
+                  <Avatar id={r.employeeId} size="sm" ring={r.isTop} badge={false} />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-2 text-[13px] font-semibold"><span className="min-w-0 break-words">{r.employee.name}</span>{r.employeeId === user.$id && <Badge tone="accent">You</Badge>}</span>
                     <span className="mt-1 block h-1 overflow-hidden rounded-full bg-sunken" aria-hidden>

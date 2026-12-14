@@ -1,5 +1,6 @@
-import { ArrowLeft, Info, Search, Users, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Info, Search, Users } from 'lucide-react';
 import Avatar from '../Avatar';
+import RankTag from '../RankBadge';
 import ConversationMuteToggle from './ConversationMuteToggle';
 
 export default function ChatHeader({ conversation, profileId, onBack, onToggleDetails, detailsOpen = false, onToggleSearch, showSearch, onMuteChange }) {
@@ -15,8 +16,8 @@ export default function ChatHeader({ conversation, profileId, onBack, onToggleDe
         : <Avatar id={other?.appwrite_user_id || other?.id || profileId} size="sm" className="!h-7 !w-7"/>}
       <div className="flex min-w-0 flex-1 items-baseline gap-2">
         <h2 className="truncate text-sm font-extrabold">{conversation?.title || 'Conversation'}</h2>
-        <p className="hidden min-w-0 shrink-0 items-center gap-1 truncate text-xs text-muted sm:flex">
-          {isGroup ? <>{conversation.participants?.length || 0} members</> : <><ShieldCheck className="h-3 w-3 shrink-0 text-good"/><span className="capitalize">{other?.role || 'Employee'}</span></>}
+        <p className="flex shrink-0 items-center gap-1 text-xs text-muted">
+          {isGroup ? <>{conversation.participants?.length || 0} members</> : <RankTag id={other?.appwrite_user_id || other?.id} variant="full"/>}
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-0.5">

@@ -6,6 +6,7 @@ import { loadEmployees, useAuth } from '../context/AuthContext';
 import { Badge, Card, Empty, ErrorBox, PageHeader, Select, Spinner, Stat, Table, useLoad } from '../components/ui';
 import { C, ChartCard, CurrencyTabs, axisProps, tooltipStyle } from '../components/Widgets';
 import Avatar from '../components/Avatar';
+import RankTag from '../components/RankBadge';
 import { Amounts } from './Performance';
 import { closingsRepo } from '../lib/closingsRepo';
 import { listAll, T } from '../lib/api';
@@ -14,7 +15,7 @@ import {
   monthlyHistory, outstandingOf, rankInMonth, summarize,
 } from '../lib/closings';
 import { date, money } from '../lib/format';
-import { ROLES, isManager } from '../lib/roles';
+import { isManager } from '../lib/roles';
 
 export default function EmployeeProfile() {
   const { id } = useParams();
@@ -64,10 +65,10 @@ export default function EmployeeProfile() {
   return (
     <>
       <Link to="/performance" className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" /> All employees</Link>
-      <div className="mb-4 flex flex-wrap items-center gap-4">
+      <div className="mb-4 mt-4 flex flex-wrap items-center gap-4">
         <Avatar id={id} size="xl" />
         <div className="min-w-0 flex-1">
-          <PageHeader title={name} subtitle={`${ROLES[v.emp?.role]?.label || 'Former employee'}${v.emp?.joinedAt ? ` · joined ${date(v.emp.joinedAt)}` : ''}${mine ? ' · this is you' : ''}`} />
+          <PageHeader title={name} subtitle={<span className="inline-flex flex-wrap items-center gap-2"><RankTag id={id} variant="full" />{`${v.emp ? '' : 'Former employee'}${v.emp?.joinedAt ? `joined ${date(v.emp.joinedAt)}` : ''}${mine ? ' · this is you' : ''}`.replace(/^ · /, '')}</span>} />
         </div>
         <CurrencyTabs currencies={v.currencies} value={v.currency} onChange={setCurPick} />
       </div>

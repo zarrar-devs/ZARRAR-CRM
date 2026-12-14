@@ -55,3 +55,13 @@ No new npm packages were added. The existing stack (React, Tailwind, lucide-reac
 1. `npm install && npm test && npm run build`.
 2. Next order: Client Details → Closings (wire `validate`) → Tools internals → Team/Settings/Employee Profile → CSS consolidation → accessibility/zoom pass.
 3. Keep the rules: real data only, no changes to calculations/permissions/schema/keys.
+
+## Rank system + animated avatars (14 Dec)
+- Team page: role column removed (role is still editable in Edit). New "Rank this month" column + "This month" count; rows sorted by rank (👑 1st, 🥈 2nd, 🥉 3rd, then #4+, Unranked).
+- Rank = paid closings in the current month (ties broken by amount, same `leaderboard()` as Performance). Logic: `src/lib/ranks.js` (+ tests).
+- Animated avatar frames for the top 3 (`Avatar` → `RankAdornment`, `src/components/RankBadge.jsx`, CSS in `index.css`): spinning gradient ring, pulsing aura, shine sweep, orbiting sparks, rising embers, bobbing crown / swinging medals, hover speed-up. All CSS (transform/opacity), disabled under `prefers-reduced-motion`.
+- `RankTag` (shimmering pill) shown in chat message headers, chat header, details panel, Employee Profile and Team table. Performance page avatars opt out (`badge={false}`).
+- Appwrite usage: ONE cached read of this month's `closings` (`closingsRepo.month`) via `RankContext` — cached in sessionStorage for 5 min, refreshed on focus and when a closing changes. Nothing is stored or written; no schema changes.
+- Badges stay empty until real closings exist this month.
+- Rank names (14 Dec): 👑 Legend (1st), 🥈 Elite (2nd), 🥉 Pro (3rd) replace "Top performer / Second place / Third place" in tags, Team, chat and the Performance podium.
+- Rank names updated (14 Dec, Spartan theme): 👑 Spartan King (1st), ⚔️ Warlord (2nd), 🛡️ Hoplite (3rd). Defined once in `src/lib/ranks.js`.
